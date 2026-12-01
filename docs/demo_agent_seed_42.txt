@@ -1,0 +1,25 @@
+Inicio: casilla central abierta (inicio seguro)
+· · · · ·
+1 1 1 1 1
+0 0 0 0 0
+1 1 0 0 0
+· 1 0 0 0
+Jugada 1: abrir (1, 3), estado 0:2
+· · 1 · ·
+1 1 1 1 1
+0 0 0 0 0
+1 1 0 0 0
+· 1 0 0 0
+Jugada 2: abrir (1, 2), estado 10:1
+· 1 1 · ·
+1 1 1 1 1
+0 0 0 0 0
+1 1 0 0 0
+· 1 0 0 0
+Jugada 3: abrir (1, 5), estado 0:1
+* 1 1 * 1
+1 1 1 1 1
+0 0 0 0 0
+1 1 0 0 0
+* 1 0 0 0
+Resultado: victoria

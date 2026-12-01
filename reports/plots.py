@@ -8,8 +8,9 @@ from datetime import datetime
 from pathlib import Path
 
 CONFIG = Path(__file__).resolve().parents[1] / "artifacts" / ".matplotlib"
-CONFIG.mkdir(parents=True, exist_ok=True)
-os.environ.setdefault("MPLCONFIGDIR", str(CONFIG))
+if "MPLCONFIGDIR" not in os.environ:
+  CONFIG.mkdir(parents=True, exist_ok=True)
+  os.environ["MPLCONFIGDIR"] = str(CONFIG)
 os.environ.setdefault("MPL_IGNORE_SYSTEM_FONTS", "1")
 
 import matplotlib
@@ -18,10 +19,63 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 
+from adaptive_game import BoardSpec
+from engine_commands import environment, output_dir
+
 
 NAVY = "#17233b"
 TEAL = "#087e83"
 ORANGE = "#d86a35"
+
+
+def generate_board_charts(root: Path, spec: BoardSpec, start: str,
+                          first_click: str) -> dict:
+  """Dibuja comparación y curva guardadas de un entorno nuevo."""
+  identifier = environment(spec, start, first_click)
+  directory = root / "artifacts/boards" / spec.board_id / f"{start}_{first_click}"
+  comparison = json.loads((directory / "policy_comparison.json").read_text())
+  with (directory / "learning_curve.csv").open(newline="") as stream:
+    curve = list(csv.DictReader(stream))
+  if comparison.get("entorno") != identifier or not curve:
+    raise ValueError("Datos de gráficas faltantes o de otro entorno")
+  figures = output_dir(root, spec, start, first_click) / "figures"
+  figures.mkdir(exist_ok=True)
+  subtitle = f"{spec.board_id} | inicio {start} | primer clic {first_click}"
+  policies = comparison["politicas"]
+  labels = list(policies)
+  rates = [policies[key]["tasa"] for key in labels]
+  lower = [max(0.0, rates[i] - policies[key]["wilson95"][0])
+           for i, key in enumerate(labels)]
+  upper = [max(0.0, policies[key]["wilson95"][1] - rates[i])
+           for i, key in enumerate(labels)]
+  fig, ax = plt.subplots(figsize=(11, 6))
+  ax.barh(labels, rates, xerr=[lower, upper], color=TEAL, capsize=3)
+  ax.set_xlim(0, 1)
+  ax.xaxis.set_major_formatter(PercentFormatter(1))
+  ax.set_title("Victorias por política\n" + subtitle)
+  fig.tight_layout()
+  _save(fig, figures / "politicas.png")
+  episodes = sorted({int(row["episodio"]) for row in curve})
+  grouped = [[float(row["tasa"]) for row in curve if int(row["episodio"]) == episode]
+             for episode in episodes]
+  fig, ax = plt.subplots(figsize=(11, 6))
+  ax.plot(episodes, [sum(group) / len(group) for group in grouped], label="Media", color=TEAL)
+  ax.fill_between(episodes, [min(group) for group in grouped],
+                  [max(group) for group in grouped], alpha=.2, color=TEAL,
+                  label="Mínimo–máximo")
+  ax.set_ylim(0, 1)
+  ax.yaxis.set_major_formatter(PercentFormatter(1))
+  ax.set_xlabel("Episodios")
+  ax.set_title("Curva de aprendizaje\n" + subtitle)
+  ax.legend()
+  fig.tight_layout()
+  _save(fig, figures / "curva_aprendizaje.png")
+  manifest = {"entorno": identifier,
+              "figuras": {name: {"entorno": identifier, "subtitulo": subtitle}
+                          for name in ("politicas.png", "curva_aprendizaje.png")}}
+  (figures / "charts_manifest.json").write_text(
+    json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+  return manifest
 
 
 def _read_metrics(path: Path) -> dict:

@@ -11,10 +11,13 @@ from math import ceil
 from pathlib import Path
 from random import Random
 
-from adaptive_game import Minesweeper
+from adaptive_game import BoardSpec, Minesweeper
+from boards import TRAIN_SEEDS, board_cells, game_for_board_seed, validate_training_seed
 from board_rules import (
   CELLS, FIRST, MINES, SIZE, all_layouts, game_for_layout, game_for_seed, neighbors,
 )
+from model_io import is_legacy, load_model, save_model
+from probability import ProbabilityEngine
 
 ALPHA, GAMMA = 0.15, 0.95
 EPSILON_START, EPSILON_END = 1.0, 0.05
@@ -122,6 +125,84 @@ def train_episode(values: dict[str, float], layout: frozenset, rng: Random,
       reward + GAMMA * next_best - values.get(key, 0.0)
     )
   return game.won
+
+
+def engine_keys(game: Minesweeper, engine: ProbabilityEngine) -> dict[tuple[int, int], str]:
+  """Reproduce los rasgos v1 con riesgo calculado desde la observación."""
+  risk = engine.calculate(game.observation()).probabilities
+  cells = board_cells(BoardSpec(game.rows, game.cols, game.mine_count))
+  return {cell: state_key(game, cell, float(risk[cell]))
+          for cell in cells if cell in risk}
+
+
+def train_game_episode(values: dict[str, float], game: Minesweeper,
+                       engine: ProbabilityEngine, rng: Random, epsilon: float) -> bool:
+  """Actualiza Q sobre una partida ya iniciada con las recompensas publicadas."""
+  while not game.finished:
+    states = engine_keys(game, engine)
+    cell = choose(states, values, rng, epsilon)
+    key = states[cell]
+    before = len(game.opened)
+    game.reveal(*cell)
+    reward = REWARD_WIN if game.won else REWARD_LOSS if game.finished else (
+      REWARD_PER_CELL * (len(game.opened) - before))
+    next_best = 0.0 if game.finished else max(
+      values.get(k, 0.0) for k in engine_keys(game, engine).values())
+    values[key] = values.get(key, 0.0) + ALPHA * (
+      reward + GAMMA * next_best - values.get(key, 0.0))
+  return game.won
+
+
+def train_board_agent(root: Path, spec: BoardSpec, start: str, first_click: str,
+                      episodes: int, seed: int) -> dict:
+  """Entrena una sola tabla Q nueva sin evaluar ni escribir curvas."""
+  from engine_commands import environment
+  identifier = environment(spec, start, first_click)
+  if is_legacy(spec, start, first_click):
+    raise ValueError("Usa el entrenamiento legado para 5x5-3/zone/center")
+  validate_training_seed(seed)
+  if not 1 <= episodes <= 1_000_000:
+    raise ValueError("episodes debe estar entre 1 y 1000000")
+  values: dict[str, float] = {}
+  rng = Random(seed)
+  engine = ProbabilityEngine()
+  for index in range(episodes):
+    board_seed = rng.randrange(TRAIN_SEEDS.start, TRAIN_SEEDS.stop)
+    game = game_for_board_seed(spec, start, first_click, board_seed)
+    train_game_episode(values, game, engine, rng, epsilon_at(index, episodes))
+  parameters = {"alpha": ALPHA, "gamma": GAMMA,
+                "epsilon_inicial": EPSILON_START, "epsilon_final": EPSILON_END,
+                "recompensas": {"victoria": REWARD_WIN, "derrota": REWARD_LOSS,
+                                "por_casilla_abierta": REWARD_PER_CELL},
+                "generador": "Random(semilla base), compartido por tableros y acciones"}
+  path = save_model(root, spec, start, first_click, values, episodes, seed, parameters)
+  return {"entorno": identifier, "episodios": episodes, "estados_aprendidos": len(values),
+          "modelo": str(path)}
+
+
+def demo_agent_board(root: Path, spec: BoardSpec, start: str,
+                     first_click: str, seed: int) -> str:
+  """Muestra una partida del modelo correspondiente al entorno solicitado."""
+  if is_legacy(spec, start, first_click):
+    raise ValueError("Usa la demostración legada para 5x5-3/zone/center")
+  values = load_model(root, spec, start, first_click)
+  game = game_for_board_seed(spec, start, first_click, seed)
+  lines = [f"Entorno: board_id={spec.board_id}, start={start}, first_click={first_click}",
+           f"Inicio: casilla ({game.first_click[0] + 1}, {game.first_click[1] + 1}) abierta",
+           board_text(game)]
+  rng = Random(seed)
+  engine = ProbabilityEngine()
+  turn = 0
+  while not game.finished:
+    states = engine_keys(game, engine)
+    cell = choose(states, values, rng, 0.0)
+    clue = states[cell]
+    game.reveal(*cell)
+    turn += 1
+    lines.extend([f"Jugada {turn}: abrir ({cell[0] + 1}, {cell[1] + 1}), estado {clue}",
+                  board_text(game)])
+  lines.append("Resultado: victoria" if game.won else "Resultado: derrota")
+  return "\n".join(lines)
 
 
 def new_game(seed: int) -> tuple[Minesweeper, Belief]:
