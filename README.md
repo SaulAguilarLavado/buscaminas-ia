@@ -7,6 +7,8 @@ de casillas. El clasificador todavía no se usa para recomendar jugadas al estud
 en prueba, su precisión de minas fue 69,47 % y su recall de minas 16,50 %;
 la meta de precisión ≥ 90 % no se alcanzó.
 
+Para el equipo de frontend: [guía del frontend](docs/GUIA_FRONTEND.md).
+
 ## Instalación y prueba
 
 El repositorio es privado: cada integrante necesita acceso en GitHub antes de clonarlo.
