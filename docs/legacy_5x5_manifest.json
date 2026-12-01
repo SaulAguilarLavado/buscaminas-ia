@@ -1,0 +1,24 @@
+{
+  "entorno": {
+    "board_id": "5x5-3",
+    "start": "zone",
+    "first_click": "center"
+  },
+  "archivos": {
+    "artifacts/cell_classifier.joblib": "1f1b268f2b6cd04560f419d4520ddbf64624e99b8b4c443f2050fd00d3d08b43",
+    "artifacts/data_summary.json": "95ce27e37431bebb146044dcf200c5c1386a2e7db4d8f16bcb4c2e9c54cffa3a",
+    "artifacts/figures/charts_manifest.json": "45c2f695a0400e7f0c1579d517d8fad9502e777e567ea71060044906a7c607e5",
+    "artifacts/figures/curva_aprendizaje.png": "4918beeba244b53ca9a1048eb73d7b5bb8440effc4131331174094dd48643c99",
+    "artifacts/figures/matriz_confusion.png": "9861bcb816b9c0522aeea12fbdd4fbbb43fccf9d8ccbe4a459c35168f87e5e5a",
+    "artifacts/figures/metricas_clasificador.png": "a0d542f008b3abffe5b22e8ee4202658fc7c4db22322d04965257ad0a34e1405",
+    "artifacts/figures/victorias_agente.png": "4f82a795d2e6c05cf2d113c3016e1bcf87fc1a63aedc213fece0eb858a2560fd",
+    "artifacts/learning_curve.csv": "e6ab80e1fafb1ea3ee8b657b95cff8d0230bef911771325671098b5e5583d012",
+    "artifacts/learning_curve_early.csv": "7e047af4e25d39ff1c9aa4b12150ca52752d7aa1a586075a9328e30b27a06d76",
+    "artifacts/learning_curve_early.json": "efe9d32029ae1a9ece73d0bc25b15924548218a3380b7a998b4de2420d888259",
+    "artifacts/model_metrics.json": "8b3277c0a4e2d272f3083ec85a6b213a2ea86d212b4febe1eee3473b850edb43",
+    "artifacts/optimal_solution.json": "dfdf172ced70c206405527f392156290162fe91d6cf064fe1779ee4d2562cb6e",
+    "artifacts/policy_comparison.json": "3d59f97ee280906321f8c9632757ded596f181ed1b7b7a584bab58a056f8852a",
+    "artifacts/rl_metrics.json": "2cf1a6a687836da5a7fa1e6e9eb01483d8e04a116288677fbb2235b31e77aade",
+    "artifacts/rl_q_values.json": "ed6ebe8a2db4f11435c6c2a3cc1b893fb51f33543303ca22a803b70669178a74"
+  }
+}
