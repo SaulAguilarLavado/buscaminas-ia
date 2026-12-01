@@ -1,0 +1,27 @@
+{
+  "checkpoint_every": 500,
+  "corridas": 5,
+  "entorno": {
+    "board_id": "6x6-6",
+    "first_click": "random",
+    "first_click_rule": "uniforme, derivada de la semilla del tablero",
+    "schema_version": 2,
+    "start": "cell"
+  },
+  "episodios": 5000,
+  "semillas_entrenamiento": [
+    42,
+    47
+  ],
+  "semillas_validacion": [
+    1000000,
+    1000500
+  ],
+  "tasas_finales": [
+    0.76,
+    0.748,
+    0.76,
+    0.766,
+    0.736
+  ]
+}

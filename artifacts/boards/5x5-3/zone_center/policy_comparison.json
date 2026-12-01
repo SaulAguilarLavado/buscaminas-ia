@@ -1,0 +1,130 @@
+{
+  "entorno": {
+    "board_id": "5x5-3",
+    "first_click": "center",
+    "schema_version": 2,
+    "start": "zone"
+  },
+  "politicas": {
+    "aleatoria": {
+      "adivinanzas_media": 0.0366,
+      "decisiones": 7659,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": -0.788,
+        "gana_solo_politica": 25,
+        "gana_solo_referencia": 3965,
+        "ic95": [
+          -0.7994,
+          -0.7766
+        ]
+      },
+      "fraccion_con_adivinanza": 0.0366,
+      "jugadas_media": 1.5318,
+      "partidas": 5000,
+      "tasa": 0.126,
+      "victorias": 630,
+      "wilson95": [
+        0.11708794408633696,
+        0.13548629696856582
+      ]
+    },
+    "probabilidad_minima": {
+      "adivinanzas_media": 0.1846,
+      "decisiones": 13074,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": 0,
+        "gana_solo_politica": 0,
+        "gana_solo_referencia": 0,
+        "ic95": [
+          0,
+          0
+        ]
+      },
+      "fraccion_con_adivinanza": 0.1684,
+      "jugadas_media": 2.6148,
+      "partidas": 5000,
+      "tasa": 0.914,
+      "victorias": 4570,
+      "wilson95": [
+        0.9059075036390422,
+        0.9214568391504506
+      ]
+    },
+    "q_entrenada": {
+      "adivinanzas_media": 0.1856,
+      "decisiones": 13020,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": -0.0028,
+        "gana_solo_politica": 64,
+        "gana_solo_referencia": 78,
+        "ic95": [
+          -0.0076,
+          0.0022
+        ]
+      },
+      "fraccion_con_adivinanza": 0.1684,
+      "jugadas_media": 2.604,
+      "partidas": 5000,
+      "tasa": 0.9112,
+      "victorias": 4556,
+      "wilson95": [
+        0.9029964873950357,
+        0.9187721545253494
+      ]
+    },
+    "q_sin_entrenar": {
+      "adivinanzas_media": 0.0366,
+      "decisiones": 7697,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": -0.7908,
+        "gana_solo_politica": 0,
+        "gana_solo_referencia": 3954,
+        "ic95": [
+          -0.8016,
+          -0.78
+        ]
+      },
+      "fraccion_con_adivinanza": 0.0366,
+      "jugadas_media": 1.5394,
+      "partidas": 5000,
+      "tasa": 0.1232,
+      "victorias": 616,
+      "wilson95": [
+        0.11437816739085653,
+        0.13260037279493853
+      ]
+    },
+    "solo_logica": {
+      "adivinanzas_media": 0.1846,
+      "decisiones": 13002,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": -0.0144,
+        "gana_solo_politica": 86,
+        "gana_solo_referencia": 158,
+        "ic95": [
+          -0.021,
+          -0.0082
+        ]
+      },
+      "fraccion_con_adivinanza": 0.1684,
+      "jugadas_media": 2.6004,
+      "partidas": 5000,
+      "tasa": 0.8996,
+      "victorias": 4498,
+      "wilson95": [
+        0.8909605900484495,
+        0.9076258625570609
+      ]
+    }
+  },
+  "semilla_desempate": 0,
+  "semillas": [
+    2000000,
+    2005000
+  ]
+}

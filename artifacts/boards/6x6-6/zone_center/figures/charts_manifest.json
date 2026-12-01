@@ -1,0 +1,28 @@
+{
+  "entorno": {
+    "board_id": "6x6-6",
+    "first_click": "center",
+    "schema_version": 2,
+    "start": "zone"
+  },
+  "figuras": {
+    "curva_aprendizaje.png": {
+      "entorno": {
+        "board_id": "6x6-6",
+        "first_click": "center",
+        "schema_version": 2,
+        "start": "zone"
+      },
+      "subtitulo": "6x6-6 | inicio zone | primer clic center"
+    },
+    "politicas.png": {
+      "entorno": {
+        "board_id": "6x6-6",
+        "first_click": "center",
+        "schema_version": 2,
+        "start": "zone"
+      },
+      "subtitulo": "6x6-6 | inicio zone | primer clic center"
+    }
+  }
+}

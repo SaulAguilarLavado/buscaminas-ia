@@ -1,0 +1,9 @@
+{
+  "entorno": {
+    "board_id": "6x6-6",
+    "first_click": "center",
+    "schema_version": 2,
+    "start": "cell"
+  },
+  "sha256": "f008821fb8b623df451ffc9888658148aef3f0f6c915366dfef28bea6c17f5fc"
+}

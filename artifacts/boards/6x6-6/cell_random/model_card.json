@@ -1,0 +1,25 @@
+{
+  "codigo_sha256": "b5f59a672e952940368be513f9399bf442522cef5d7b6a1b224e255d0a62e787",
+  "entorno": {
+    "board_id": "6x6-6",
+    "first_click": "random",
+    "first_click_rule": "uniforme, derivada de la semilla del tablero",
+    "schema_version": 2,
+    "start": "cell"
+  },
+  "episodios": 5000,
+  "feature_version": "v1",
+  "hiperparametros": {
+    "alpha": 0.15,
+    "epsilon": "calendario completo",
+    "gamma": 0.95
+  },
+  "semillas": {
+    "base": 42,
+    "rango_entrenamiento": [
+      0,
+      1000000
+    ]
+  },
+  "tabla_sha256": "9947af40ace5b44e0ae8a92546774e822dd92d673fe1e1118e68c53fffd6ed32"
+}

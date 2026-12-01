@@ -55,8 +55,8 @@ en esta máquina:
 .venv/bin/python main.py demo-agent --board 6x6-6 --start zone --first-click center --seed 42
 ```
 
-Esta demostración necesita el modelo local en
-`artifacts/boards/6x6-6/zone_center/`; un clon nuevo no lo incluye.
+Esta demostración usa el modelo versionado en
+`artifacts/boards/6x6-6/zone_center/`.
 
 La carga sigue la opción **Code → kagglehub - pandas DataFrame** de Kaggle. Se usa
 `minesweeper_dataset.csv` como `file_path`; KaggleHub gestiona su caché. No necesitas
@@ -114,9 +114,9 @@ y Difícil es 10x10-15. Personalizado usa la misma protección, como práctica s
 - El estado del agente incluye la probabilidad de mina calculada con las pistas visibles
   (`Belief` en `rl_agent.py`). Qué aporta el aprendizaje respecto a ese cálculo es lo que
   mide la comparación; no se asume.
-- Solo los 15 artefactos legados del 5×5 y los resultados finales de `artifacts/`
-  de nivel superior están versionados. `artifacts/boards/**` es local e ignorado;
-  `artifacts/history/` y la caché `artifacts/.matplotlib/` tampoco se versionan.
+- Están versionados los 15 artefactos legados del 5×5 y todos los resultados por
+  entorno de `artifacts/boards/**`. `artifacts/history/` y la caché
+  `artifacts/.matplotlib/` no se versionan.
 - `demo-agent` reproduce una partida automática con el modelo guardado.
 - `report-charts` genera con Matplotlib, en `artifacts/figures/`, las gráficas de
   políticas, curva de aprendizaje, clasificador y matriz de confusión, y un
@@ -159,8 +159,7 @@ frente a probabilidad mínima incluyen cero. En `8x8-10/cell_random`, la diferen
 fue −2,52 puntos porcentuales [IC 95 %: −4,04, −0,92], a favor de probabilidad
 mínima. `6x6-6/cell_random`, `8x8-10/zone_center` y `8x8-10/cell_random`
 registraron decisiones no exactas del motor: esas realizaciones dependen de la
-máquina. Los resultados de `artifacts/boards/**` son locales y no están
-versionados. Configuración, límites y fuentes: [resultados multitablero](docs/RESULTADOS_MULTITABLERO.md).
+máquina. Los resultados de `artifacts/boards/**` están versionados. Configuración, límites y fuentes: [resultados multitablero](docs/RESULTADOS_MULTITABLERO.md).
 
 La meta de ≥ 90 % de victorias de Q se alcanzó en solo uno de cuatro entornos:
 `6x6-6/zone_center`. La precisión de minas del clasificador fue 69,47 % y su

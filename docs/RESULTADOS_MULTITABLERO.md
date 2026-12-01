@@ -13,11 +13,10 @@ Las secciones `cell/center` previas quedan como antecedentes de la regla anterio
 - Semillas: entrenamiento `[0, 1000000)`, validación `[1000000, 1002000)`, prueba `[2000000, 2005000)`; semilla de entrenamiento 42 y desempate de evaluación 0.
 - Registros de ejecución y respaldos: directorio temporal del sistema, fuera del repositorio.
 
-`artifacts/boards/**` es local, está ignorado por Git y no forma parte del repositorio.
-Las cifras solo pueden contrastarse en la copia local donde se midieron o regenerando
-los resultados con los comandos documentados. Las evaluaciones con decisiones no
-exactas dependen de la máquina y pueden no reproducirse. Solo los 15 artefactos
-legados del 5×5 están rastreados por Git.
+`artifacts/boards/**` está versionado en Git junto con los 15 artefactos legados del 5×5,
+así que cada cifra puede contrastarse con sus JSON y CSV en cualquier clon. Regenerar
+las evaluaciones antiguas con decisiones no exactas (motor anterior, con límite por
+tiempo) puede dar otro resultado en otra máquina.
 
 Las tasas de victoria de esta etapa se incorporan aquí únicamente después de cada medición completa.
 
@@ -407,7 +406,7 @@ Fuente: `artifacts/boards/10x10-15/cell_center/cell_metrics.json`. Tiempo real: 
 | [0.8, 0.9) | 21813 | 0.848321 | 85.1281 % [84.6498, 85.5941] |
 | [0.9, 1.0) | 9261 | 0.929643 | 93.4564 % [92.9345, 93.9423] |
 
-La precisión con abstención supera el 95 % observado para ambas clases en los cuatro entornos, pero solo identifica alrededor del 38–44 % de las casillas-decisión. Con clasificación forzada, ninguna configuración llega al 90 % de precisión simultáneamente para minas y seguras. Estas métricas no son tasas de victoria. No se extrapolan a otras reglas de inicio, tableros ni al modo personalizado, y no miden aprendizaje de niños. Los cuatro JSON son locales e ignorados por Git, como los demás resultados de `artifacts/boards/**`.
+La precisión con abstención supera el 95 % observado para ambas clases en los cuatro entornos, pero solo identifica alrededor del 38–44 % de las casillas-decisión. Con clasificación forzada, ninguna configuración llega al 90 % de precisión simultáneamente para minas y seguras. Estas métricas no son tasas de victoria. No se extrapolan a otras reglas de inicio, tableros ni al modo personalizado, y no miden aprendizaje de niños. Los cuatro JSON están versionados, como los demás resultados de `artifacts/boards/**`.
 
 ## Asesor explicable: medición de validación
 
@@ -468,7 +467,7 @@ Comando por tablero: `.venv/bin/python main.py evaluate-levels --board BOARD --s
 | `10x10-15/cell_center` | `probabilidad_minima` | 3753/5000 | 75.06 % [73.84, 76.24] | +0.00 pp [+0.00, +0.00] | 0 / 0 | 24.117 | 2.264 | 80.20 % | 12 |
 | `10x10-15/cell_center` | `asesor` | 3711/5000 | 74.22 % [72.99, 75.41] | -0.84 pp [-2.36, +0.82] | 746 / 788 | 25.133 | 2.011 | 80.20 % | 0 |
 
-Fuentes: `artifacts/boards/<board_id>/cell_center/level_comparison.json` y `level_comparison_games.csv` (+ `.meta.json`). Son archivos locales ignorados por Git. Los tiempos se registraron fuera del repositorio:
+Fuentes: `artifacts/boards/<board_id>/cell_center/level_comparison.json` y `level_comparison_games.csv` (+ `.meta.json`). Están versionados en Git. Los tiempos se registraron fuera del repositorio:
 
 | Entorno | Tiempo real | Estado de la meta del asesor (estimación puntual) |
 |---|---:|---|
@@ -574,14 +573,13 @@ Es una sola realización con `tie_seed=0`; los IC no capturan la variación entr
 | `8x8-9/zone_random` | 219.65 | 49.02 |
 | `10x10-15/zone_random` | 768.22 | 154.19 |
 
-Registros temporales fuera del repositorio: `/var/folders/4m/9jp438_d0pqffcz69jkk3dc80000gn/T/buscaminas-zona-final-jqe040wy/levels-<board_id>.log` y `cells-<board_id>.log`. Los JSON/CSV nuevos son locales e ignorados por Git. Las pruebas comprueban 2.000 semillas por nivel y por personalizado, en centro, borde y esquina; el primer clic vale 0 y su zona no contiene minas. Los resultados históricos y el conjunto legado se conservan byte a byte.
+Registros temporales fuera del repositorio: `/var/folders/4m/9jp438_d0pqffcz69jkk3dc80000gn/T/buscaminas-zona-final-jqe040wy/levels-<board_id>.log` y `cells-<board_id>.log`. Los JSON/CSV nuevos están versionados en Git. Las pruebas comprueban 2.000 semillas por nivel y por personalizado, en centro, borde y esquina; el primer clic vale 0 y su zona no contiene minas. Los resultados históricos y el conjunto legado se conservan byte a byte.
 
 ## Verificación de cierre
 
-Los 117 archivos de `artifacts/boards/**` son locales e ignorados por Git; un clon
-no los incluye. Las cifras requieren la copia de medición o una regeneración con
-los comandos indicados, que puede diferir donde hubo decisiones no exactas.
-Solo los 15 artefactos legados del 5×5 están rastreados.
+Los 117 archivos de `artifacts/boards/**` están versionados en Git, además de los 15
+artefactos legados del 5×5. Regenerarlos con los comandos indicados puede diferir
+donde hubo decisiones no exactas del motor anterior.
 
 - Duración de las evaluaciones finales, según los registros de `/tmp/buscaminas-medicion.tilkt6/eval_*.log`: 321,71 s (`6x6-6/zone_center`), 489,24 s (`6x6-6/cell_random`), 1090,62 s (`8x8-10/zone_center`) y 2218,25 s (`8x8-10/cell_random`). Cada evaluación se ejecutó una sola vez.
 - `check_environment_metadata` aceptó los 117 archivos nuevos bajo `artifacts/boards/**`. Las ocho PNG de los cuatro entornos se generaron; se inspeccionaron visualmente las dos de `8x8-10/cell_random`.
@@ -589,4 +587,4 @@ Solo los 15 artefactos legados del 5×5 están rastreados.
 - Verificación histórica: la suite anterior pasó en el proyecto (70 pruebas), en un clon superficial (70) y en una copia sin `.git` (70; una comparación con Git omitida explícitamente).
 - Etapa 6, paso 3: 92 pruebas pasaron en el proyecto y en una copia sin `.git` (una omitida). Los 15 SHA-256 legados y `demo-agent --seed 42` coinciden con sus referencias; los 117 archivos de `artifacts/boards/**` pasan la comprobación de metadatos.
 - En un directorio temporal, un entrenamiento diminuto `4x4-1/zone_center` y dos ejecuciones de `evaluate-agent --boards 200 --tie-seed 0` produjeron `policy_comparison.json` idénticos byte a byte. No se usaron semillas finales ni artefactos reales para esta comprobación.
-- Esta etapa modificó solo este informe, `docs/ARQUITECTURA_MULTITABLERO.md` y `README.md`, además de crear los resultados locales en `artifacts/boards/**`. Los resultados, registros y respaldos quedaron fuera del repositorio. No hubo commit ni push.
+- Esta etapa modificó solo este informe, `docs/ARQUITECTURA_MULTITABLERO.md` y `README.md`, además de crear los resultados locales en `artifacts/boards/**`. Los registros y respaldos quedaron fuera del repositorio; los resultados se versionaron después en Git.

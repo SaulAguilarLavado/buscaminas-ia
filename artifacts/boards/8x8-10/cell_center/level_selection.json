@@ -1,0 +1,86 @@
+{
+  "entorno": {
+    "board_id": "8x8-10",
+    "first_click": "center",
+    "schema_version": 2,
+    "start": "cell"
+  },
+  "politicas": {
+    "asesor": {
+      "adivinanzas_media": 2.101,
+      "decisiones": 33389,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": -0.009,
+        "gana_solo_politica": 297,
+        "gana_solo_referencia": 315,
+        "ic95": [
+          -0.033,
+          0.015
+        ]
+      },
+      "fraccion_con_adivinanza": 0.811,
+      "jugadas_media": 16.6945,
+      "partidas": 2000,
+      "tasa": 0.7235,
+      "victorias": 1447,
+      "wilson95": [
+        0.7034836719198216,
+        0.7426594079454583
+      ]
+    },
+    "minimo_mas_vecinas": {
+      "adivinanzas_media": 2.4415,
+      "decisiones": 32753,
+      "decisiones_no_exactas": 43,
+      "diferencia_pareada": {
+        "diferencia": -0.0345,
+        "gana_solo_politica": 272,
+        "gana_solo_referencia": 341,
+        "ic95": [
+          -0.0585,
+          -0.011
+        ]
+      },
+      "fraccion_con_adivinanza": 0.811,
+      "jugadas_media": 16.3765,
+      "partidas": 2000,
+      "tasa": 0.698,
+      "victorias": 1396,
+      "wilson95": [
+        0.677514455968432,
+        0.7177263933081918
+      ]
+    }
+  },
+  "referencia_auxiliar": {
+    "adivinanzas_media": 2.4105,
+    "decisiones": 32874,
+    "decisiones_no_exactas": 1,
+    "fraccion_con_adivinanza": 0.811,
+    "jugadas_media": 16.437,
+    "partidas": 2000,
+    "tasa": 0.7325,
+    "victorias": 1465,
+    "wilson95": [
+      0.7126678971131615,
+      0.7514406759010559
+    ]
+  },
+  "referencia_pareada": "probabilidad_minima",
+  "seleccion_minimo_mas_vecinas_frente_asesor": {
+    "diferencia": -0.0255,
+    "gana_solo_politica": 145,
+    "gana_solo_referencia": 196,
+    "ic95": [
+      -0.0445,
+      -0.0075
+    ]
+  },
+  "semilla_desempate": 0,
+  "semillas": [
+    1000000,
+    1002000
+  ],
+  "split": "validation"
+}

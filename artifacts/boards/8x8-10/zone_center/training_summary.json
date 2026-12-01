@@ -1,0 +1,26 @@
+{
+  "checkpoint_every": 500,
+  "corridas": 5,
+  "entorno": {
+    "board_id": "8x8-10",
+    "first_click": "center",
+    "schema_version": 2,
+    "start": "zone"
+  },
+  "episodios": 5000,
+  "semillas_entrenamiento": [
+    42,
+    47
+  ],
+  "semillas_validacion": [
+    1000000,
+    1000500
+  ],
+  "tasas_finales": [
+    0.912,
+    0.892,
+    0.902,
+    0.918,
+    0.888
+  ]
+}
