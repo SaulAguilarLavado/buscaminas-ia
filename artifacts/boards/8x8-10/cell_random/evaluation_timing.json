@@ -1,0 +1,15 @@
+{
+  "decisiones": 274137,
+  "entorno": {
+    "board_id": "8x8-10",
+    "first_click": "random",
+    "first_click_rule": "uniforme, derivada de la semilla del tablero",
+    "schema_version": 2,
+    "start": "cell"
+  },
+  "fraccion_exacta": 0.9903734264254734,
+  "max_ms": 176.03958300060185,
+  "p50_ms": 1.382458000080078,
+  "p95_ms": 17.032457999448525,
+  "p99_ms": 95.79708299861522
+}

@@ -1,0 +1,337 @@
+{
+  "calibracion": {
+    "brier": 0.1500426341005217,
+    "n": 571344,
+    "tramos": [
+      {
+        "frecuencia_observada": {
+          "aciertos": 3537,
+          "n": 50239,
+          "valor": 0.07040347140667609,
+          "wilson95": [
+            0.06819913143837797,
+            0.0726735034149221
+          ]
+        },
+        "intervalo": [
+          0.0,
+          0.1
+        ],
+        "n": 50239,
+        "p_media": 0.07103967833692945
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 50898,
+          "n": 331898,
+          "valor": 0.15335434380442184,
+          "wilson95": [
+            0.1521324857615135,
+            0.1545842260571857
+          ]
+        },
+        "intervalo": [
+          0.1,
+          0.2
+        ],
+        "n": 331898,
+        "p_media": 0.15321141925505247
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 18078,
+          "n": 77685,
+          "valor": 0.2327090171847847,
+          "wilson95": [
+            0.22975084343509686,
+            0.2356936242622026
+          ]
+        },
+        "intervalo": [
+          0.2,
+          0.3
+        ],
+        "n": 77685,
+        "p_media": 0.23330928654912975
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 13435,
+          "n": 39040,
+          "valor": 0.3441342213114754,
+          "wilson95": [
+            0.33943711990858066,
+            0.34886199346540364
+          ]
+        },
+        "intervalo": [
+          0.3,
+          0.4
+        ],
+        "n": 39040,
+        "p_media": 0.3434344913552269
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 5446,
+          "n": 12803,
+          "valor": 0.42536905412793874,
+          "wilson95": [
+            0.41682883299071655,
+            0.4339540469141641
+          ]
+        },
+        "intervalo": [
+          0.4,
+          0.5
+        ],
+        "n": 12803,
+        "p_media": 0.42512991027150493
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 22207,
+          "n": 43931,
+          "valor": 0.5054972570622112,
+          "wilson95": [
+            0.5008217150440722,
+            0.5101718377710142
+          ]
+        },
+        "intervalo": [
+          0.5,
+          0.6
+        ],
+        "n": 43931,
+        "p_media": 0.5056476855690848
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 5033,
+          "n": 7711,
+          "valor": 0.652703929451433,
+          "wilson95": [
+            0.6420035094336439,
+            0.6632522774247408
+          ]
+        },
+        "intervalo": [
+          0.6,
+          0.7
+        ],
+        "n": 7711,
+        "p_media": 0.6510383682446704
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 2364,
+          "n": 3177,
+          "valor": 0.7440982058545798,
+          "wilson95": [
+            0.728636019531062,
+            0.7589708040341204
+          ]
+        },
+        "intervalo": [
+          0.7,
+          0.8
+        ],
+        "n": 3177,
+        "p_media": 0.7431369941226839
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 3065,
+          "n": 3670,
+          "valor": 0.8351498637602179,
+          "wilson95": [
+            0.8227961433722436,
+            0.8468027022975043
+          ]
+        },
+        "intervalo": [
+          0.8,
+          0.9
+        ],
+        "n": 3670,
+        "p_media": 0.8419955970582057
+      },
+      {
+        "frecuencia_observada": {
+          "aciertos": 1118,
+          "n": 1190,
+          "valor": 0.9394957983193277,
+          "wilson95": [
+            0.9244835786202915,
+            0.9516796608715455
+          ]
+        },
+        "intervalo": [
+          0.9,
+          1.0
+        ],
+        "n": 1190,
+        "p_media": 0.9255343352821581
+      }
+    ]
+  },
+  "casillas_decision": 917495,
+  "con_abstencion": {
+    "cobertura": {
+      "aciertos": 346151,
+      "n": 917495,
+      "valor": 0.37727835029073725,
+      "wilson95": [
+        0.37628706592117256,
+        0.37827066230228357
+      ]
+    },
+    "conteos": {
+      "abstencion_mina": 125181,
+      "abstencion_segura": 446163,
+      "fn": 0,
+      "fp": 0,
+      "tn": 171128,
+      "tp": 175023
+    },
+    "precision_minas": {
+      "aciertos": 175023,
+      "n": 175023,
+      "valor": 1.0,
+      "wilson95": [
+        0.9999780521730913,
+        1.0
+      ]
+    },
+    "precision_seguras": {
+      "aciertos": 171128,
+      "n": 171128,
+      "valor": 1.0,
+      "wilson95": [
+        0.9999775526355122,
+        1.0
+      ]
+    },
+    "recall_minas": {
+      "aciertos": 175023,
+      "n": 300204,
+      "valor": 0.5830135507854659,
+      "wilson95": [
+        0.5812487368280792,
+        0.5847762402604584
+      ]
+    }
+  },
+  "decisiones": 50034,
+  "decisiones_no_exactas": 0,
+  "definiciones": {
+    "abstencion": "mina si p=1; segura si p=0; abstención en otro caso",
+    "calibracion": "solo 0<p<1; tramos [k/10,(k+1)/10); Brier sin IC binomial",
+    "forzada": "mina si p>=1/2; segura en otro caso",
+    "intervalos": "Wilson bilateral 95%; descriptivo: casillas-decisión correlacionadas",
+    "pistas": "cobertura por decisión; error por casilla p=0",
+    "recall": "minas identificadas / todas las minas cerradas, incluidas abstenciones",
+    "sin_denominador": "valor e intervalo null cuando n=0",
+    "trayectoria": "probabilidad mínima; Random(tie_seed) reiniciado por partida",
+    "unidad": "casilla cerrada en cada decisión (casilla-decisión); positiva: mina"
+  },
+  "entorno": {
+    "board_id": "6x6-6",
+    "first_click": "center",
+    "schema_version": 2,
+    "start": "cell"
+  },
+  "forzada": {
+    "cobertura": {
+      "aciertos": 917495,
+      "n": 917495,
+      "valor": 1.0,
+      "wilson95": [
+        0.9999958131186142,
+        1.0
+      ]
+    },
+    "conteos": {
+      "fn": 91394,
+      "fp": 25892,
+      "tn": 591399,
+      "tp": 208810
+    },
+    "exactitud": {
+      "aciertos": 800209,
+      "n": 917495,
+      "valor": 0.8721671507746637,
+      "wilson95": [
+        0.8714823615672815,
+        0.872848823542614
+      ]
+    },
+    "exactitud_base_todo_seguro": {
+      "aciertos": 617291,
+      "n": 917495,
+      "valor": 0.6728003967324072,
+      "wilson95": [
+        0.6718396207976561,
+        0.6737597256776292
+      ]
+    },
+    "precision_minas": {
+      "aciertos": 208810,
+      "n": 234702,
+      "valor": 0.8896813832008249,
+      "wilson95": [
+        0.8884075480591324,
+        0.890942462418102
+      ]
+    },
+    "precision_seguras": {
+      "aciertos": 591399,
+      "n": 682793,
+      "valor": 0.8661468409898754,
+      "wilson95": [
+        0.865337148449153,
+        0.8669524135993778
+      ]
+    },
+    "recall_minas": {
+      "aciertos": 208810,
+      "n": 300204,
+      "valor": 0.6955603522937736,
+      "wilson95": [
+        0.6939117522663188,
+        0.6972039475416286
+      ]
+    }
+  },
+  "minas_cerradas": 300204,
+  "partidas": 5000,
+  "pistas": {
+    "casillas_p0": 171128,
+    "cobertura_pista": {
+      "aciertos": 38473,
+      "n": 50034,
+      "valor": 0.7689371227565256,
+      "wilson95": [
+        0.7652231633199519,
+        0.7726097890096882
+      ]
+    },
+    "cota_superior_error_wilson95": 2.2447364487797512e-05,
+    "decisiones_con_pista": 38473,
+    "errores_pista": 0,
+    "tasa_error": {
+      "aciertos": 0,
+      "n": 171128,
+      "valor": 0.0,
+      "wilson95": [
+        0.0,
+        2.2447364487797512e-05
+      ]
+    }
+  },
+  "semilla_desempate": 0,
+  "semillas": [
+    2000000,
+    2005000
+  ]
+}

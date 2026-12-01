@@ -1,0 +1,19 @@
+{
+  "entorno": {
+    "board_id": "8x8-10",
+    "start": "cell",
+    "first_click": "random",
+    "schema_version": 2,
+    "first_click_rule": "uniforme, derivada de la semilla del tablero"
+  },
+  "muestras": 40,
+  "decisiones": 551,
+  "p50_ms": 3.381208000064362,
+  "p95_ms": 12.750125000138723,
+  "p99_ms": 23.14099999989594,
+  "max_ms": 43.9901249999366,
+  "pico_bytes": 599538,
+  "fraccion_exacta": 1.0,
+  "objetivo_100ms_cumplido": true,
+  "objetivo_64mb_cumplido": true
+}

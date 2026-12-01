@@ -1,0 +1,31 @@
+{
+  "entorno": {
+    "board_id": "6x6-6",
+    "first_click": "random",
+    "first_click_rule": "uniforme, derivada de la semilla del tablero",
+    "schema_version": 2,
+    "start": "cell"
+  },
+  "figuras": {
+    "curva_aprendizaje.png": {
+      "entorno": {
+        "board_id": "6x6-6",
+        "first_click": "random",
+        "first_click_rule": "uniforme, derivada de la semilla del tablero",
+        "schema_version": 2,
+        "start": "cell"
+      },
+      "subtitulo": "6x6-6 | inicio cell | primer clic random"
+    },
+    "politicas.png": {
+      "entorno": {
+        "board_id": "6x6-6",
+        "first_click": "random",
+        "first_click_rule": "uniforme, derivada de la semilla del tablero",
+        "schema_version": 2,
+        "start": "cell"
+      },
+      "subtitulo": "6x6-6 | inicio cell | primer clic random"
+    }
+  }
+}

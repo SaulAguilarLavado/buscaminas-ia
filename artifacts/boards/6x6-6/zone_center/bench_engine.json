@@ -1,0 +1,18 @@
+{
+  "entorno": {
+    "board_id": "6x6-6",
+    "start": "zone",
+    "first_click": "center",
+    "schema_version": 2
+  },
+  "muestras": 40,
+  "decisiones": 313,
+  "p50_ms": 1.746583000112878,
+  "p95_ms": 8.480500000132452,
+  "p99_ms": 35.37529200002609,
+  "max_ms": 47.80783399996835,
+  "pico_bytes": 506840,
+  "fraccion_exacta": 1.0,
+  "objetivo_100ms_cumplido": true,
+  "objetivo_64mb_cumplido": true
+}

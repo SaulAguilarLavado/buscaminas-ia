@@ -1,0 +1,110 @@
+{
+  "entorno": {
+    "board_id": "10x10-15",
+    "first_click": "random",
+    "first_click_rule": "uniforme, derivada de la semilla del tablero",
+    "schema_version": 2,
+    "start": "zone"
+  },
+  "politicas": {
+    "aleatoria": {
+      "adivinanzas_media": 0.0464,
+      "decisiones": 19361,
+      "decisiones_no_exactas": 54,
+      "diferencia_pareada": {
+        "diferencia": -0.9148,
+        "gana_solo_politica": 0,
+        "gana_solo_referencia": 4574,
+        "ic95": [
+          -0.9224,
+          -0.9072
+        ]
+      },
+      "fraccion_con_adivinanza": 0.0238,
+      "jugadas_media": 3.8722,
+      "partidas": 5000,
+      "tasa": 0.0,
+      "victorias": 0,
+      "wilson95": [
+        0.0,
+        0.0007677019450571244
+      ]
+    },
+    "asesor": {
+      "adivinanzas_media": 0.3718,
+      "decisiones": 142020,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": 0.0106,
+        "gana_solo_politica": 225,
+        "gana_solo_referencia": 172,
+        "ic95": [
+          0.0024,
+          0.0184
+        ]
+      },
+      "fraccion_con_adivinanza": 0.232,
+      "jugadas_media": 28.404,
+      "partidas": 5000,
+      "tasa": 0.9254,
+      "victorias": 4627,
+      "wilson95": [
+        0.9177861131143722,
+        0.9323607260707732
+      ]
+    },
+    "probabilidad_minima": {
+      "adivinanzas_media": 0.3702,
+      "decisiones": 136818,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": 0,
+        "gana_solo_politica": 0,
+        "gana_solo_referencia": 0,
+        "ic95": [
+          0,
+          0
+        ]
+      },
+      "fraccion_con_adivinanza": 0.232,
+      "jugadas_media": 27.3636,
+      "partidas": 5000,
+      "tasa": 0.9148,
+      "victorias": 4574,
+      "wilson95": [
+        0.9067396690663828,
+        0.9222234453999977
+      ]
+    },
+    "solo_logica": {
+      "adivinanzas_media": 0.3468,
+      "decisiones": 132935,
+      "decisiones_no_exactas": 6,
+      "diferencia_pareada": {
+        "diferencia": -0.07,
+        "gana_solo_politica": 73,
+        "gana_solo_referencia": 423,
+        "ic95": [
+          -0.0784,
+          -0.0622
+        ]
+      },
+      "fraccion_con_adivinanza": 0.232,
+      "jugadas_media": 26.587,
+      "partidas": 5000,
+      "tasa": 0.8448,
+      "victorias": 4224,
+      "wilson95": [
+        0.8344990748479609,
+        0.8545715178907277
+      ]
+    }
+  },
+  "referencia_pareada": "probabilidad_minima",
+  "semilla_desempate": 0,
+  "semillas": [
+    2000000,
+    2005000
+  ],
+  "split": "test"
+}

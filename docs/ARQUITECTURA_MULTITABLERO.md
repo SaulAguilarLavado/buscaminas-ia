@@ -538,9 +538,8 @@ Pendientes (necesitan decisión de producto antes de implementarse):
 - Tamaño final de la prueba (N = 5.000) y número de corridas por tablero.
 - Límite de 12 filas/columnas y el 25 % de densidad en el modo personalizado.
 - Si se calcula el óptimo exacto bajo la regla A (coste alto, ver 6.1).
-- Cómo versionar `artifacts/boards/**`: `.gitignore` excluye `artifacts/` y los archivos
-  legados se añadieron con `git add -f`. Quien implemente no debe editar `.gitignore` sin que
-  se le pida; debe proponerlo en su informe.
+- Versionado de `artifacts/boards/**`: resuelto. `.gitignore` excluye `artifacts/*` salvo
+  `artifacts/boards/`; los 15 archivos legados siguen rastreados como antes.
 
 ## 9. Historial de cambios
 

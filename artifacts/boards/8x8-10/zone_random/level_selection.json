@@ -1,0 +1,87 @@
+{
+  "entorno": {
+    "board_id": "8x8-10",
+    "first_click": "random",
+    "first_click_rule": "uniforme, derivada de la semilla del tablero",
+    "schema_version": 2,
+    "start": "zone"
+  },
+  "politicas": {
+    "asesor": {
+      "adivinanzas_media": 0.46,
+      "decisiones": 36327,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": -0.0015,
+        "gana_solo_politica": 97,
+        "gana_solo_referencia": 100,
+        "ic95": [
+          -0.015,
+          0.0135
+        ]
+      },
+      "fraccion_con_adivinanza": 0.2935,
+      "jugadas_media": 18.1635,
+      "partidas": 2000,
+      "tasa": 0.8845,
+      "victorias": 1769,
+      "wilson95": [
+        0.8697490309603848,
+        0.8977767596803314
+      ]
+    },
+    "minimo_mas_vecinas": {
+      "adivinanzas_media": 0.4955,
+      "decisiones": 36194,
+      "decisiones_no_exactas": 0,
+      "diferencia_pareada": {
+        "diferencia": -0.0115,
+        "gana_solo_politica": 90,
+        "gana_solo_referencia": 113,
+        "ic95": [
+          -0.026,
+          0.002
+        ]
+      },
+      "fraccion_con_adivinanza": 0.2935,
+      "jugadas_media": 18.097,
+      "partidas": 2000,
+      "tasa": 0.8745,
+      "victorias": 1749,
+      "wilson95": [
+        0.8592592943847576,
+        0.8883048372015839
+      ]
+    }
+  },
+  "referencia_auxiliar": {
+    "adivinanzas_media": 0.4875,
+    "decisiones": 35391,
+    "decisiones_no_exactas": 0,
+    "fraccion_con_adivinanza": 0.2935,
+    "jugadas_media": 17.6955,
+    "partidas": 2000,
+    "tasa": 0.886,
+    "victorias": 1772,
+    "wilson95": [
+      0.8713252784756669,
+      0.8991947610232058
+    ]
+  },
+  "referencia_pareada": "probabilidad_minima",
+  "seleccion_minimo_mas_vecinas_frente_asesor": {
+    "diferencia": -0.01,
+    "gana_solo_politica": 71,
+    "gana_solo_referencia": 91,
+    "ic95": [
+      -0.022,
+      0.0025
+    ]
+  },
+  "semilla_desempate": 0,
+  "semillas": [
+    1000000,
+    1002000
+  ],
+  "split": "validation"
+}

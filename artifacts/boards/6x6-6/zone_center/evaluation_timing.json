@@ -1,0 +1,14 @@
+{
+  "decisiones": 144637,
+  "entorno": {
+    "board_id": "6x6-6",
+    "first_click": "center",
+    "schema_version": 2,
+    "start": "zone"
+  },
+  "fraccion_exacta": 1.0,
+  "max_ms": 114.78829099905852,
+  "p50_ms": 0.526457999512786,
+  "p95_ms": 2.260625000417349,
+  "p99_ms": 4.197790998659912
+}

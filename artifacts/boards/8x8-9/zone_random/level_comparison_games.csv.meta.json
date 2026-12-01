@@ -1,0 +1,10 @@
+{
+  "entorno": {
+    "board_id": "8x8-9",
+    "first_click": "random",
+    "first_click_rule": "uniforme, derivada de la semilla del tablero",
+    "schema_version": 2,
+    "start": "zone"
+  },
+  "sha256": "ac0f6d41e856f4527eca0aeebea5b150a4f3d3925072a1bfac1980a292d671ae"
+}
