@@ -8,7 +8,7 @@ import json
 from random import Random, SystemRandom
 
 from adaptive_game import LEVELS, AdaptiveSession, BoardSpec, Minesweeper
-from advisor import pista, recomendar
+from advisor import analizar, pista, recomendar
 
 POLICY = "Asesor lógico-probabilístico"
 HINT_LIMIT = 5
@@ -45,7 +45,18 @@ def _step() -> None:
     cell, text = tuple(advice["casilla"]), advice["explicacion"]["texto"]
   game.reveal(*cell)
   s["turns"] += 1
-  s["message"] = f"IA: fila {cell[0] + 1}, columna {cell[1] + 1}. {text}"
+  s["message"] = f"IA: fila {cell[0] + 1}, columna {cell[1] + 1}. {text}{_flag_sure_mines(game)}"
+
+
+def _flag_sure_mines(game: Minesweeper) -> str:
+  """El agente marca con bandera las casillas que sabe con certeza que son mina."""
+  if game.finished:
+    return ""
+  sure = [(c["fila"], c["columna"]) for c in analizar(game.observation())["casillas"]
+          if c["estado"] == "mina" and (c["fila"], c["columna"]) not in game.flags]
+  for cell in sure:
+    game.toggle_flag(*cell)
+  return (" Pone bandera en " + ", ".join(f"({r + 1}, {c + 1})" for r, c in sure) + ".") if sure else ""
 
 
 def _new(request: dict) -> None:
@@ -101,11 +112,8 @@ def action(request: dict) -> dict:
                       else advice["texto"])
   elif s["mode"] != "demo":
     row, col = int(request["r"]), int(request["c"])
-    before, opened = game.finished, len(game.opened)
+    before = game.finished
     s["message"] = game.reveal(row, col) if op == "open" else game.toggle_flag(row, col)
-    moved = len(game.opened) != opened or (game.finished and not before)
-    if op == "open" and s["mode"] == "race" and moved:
-      _step()
     if game.finished and not before and s["mode"] == "learn" and not s["custom"]:
       s["message"] += " " + s["adaptive"].record(game.won, s["hints"])
   return _snapshot()

@@ -63,7 +63,8 @@ class GameApiTest(unittest.TestCase):
         if game.finished:
           break
         row, col = divmod(game_api._session["rng"].randrange(game.rows * game.cols), game.cols)
-        snapshot = action({"op": "open", "r": row, "c": col})
+        action({"op": "open", "r": row, "c": col})
+        snapshot = action({"op": "step"})
         for view in (snapshot["player"], snapshot["rival"]):
           if not view["finished"]:
             self.assertFalse(any("*" in line for line in view["board"]))
@@ -99,25 +100,27 @@ class GameApiTest(unittest.TestCase):
     self.assertEqual(snapshot["hints"], game_api.HINT_LIMIT)
     self.assertIn("Ya usaste", snapshot["message"])
 
-  def test_race_uses_independent_boards_and_one_agent_move_per_open(self):
+  def test_race_uses_independent_boards_and_the_agent_moves_only_on_step(self):
     snapshot = new(mode="race", level=1, seed=3)
     self.assertEqual(snapshot["turns"], 0)
     # Semillas distintas: el niño no puede copiar el tablero del agente.
     self.assertEqual(game_api._session["player"].random.getstate(), Random(3).getstate())
     self.assertEqual(game_api._session["rival"].random.getstate(), Random(4).getstate())
+    # Abrir casillas no mueve a la IA: el frontend le pide jugar a su propio ritmo.
     snapshot = action({"op": "open", "r": 2, "c": 2})
+    self.assertEqual((snapshot["turns"], snapshot["rival"]["opened"]), (0, 0))
+    snapshot = action({"op": "step"})
     self.assertEqual(snapshot["turns"], 1)
     self.assertGreater(snapshot["rival"]["opened"], 0)
     self.assertNotEqual(mines(), game_api._session["rival"].mines)
-    again = action({"op": "open", "r": 2, "c": 2})
-    self.assertEqual(again["turns"], 1)
-    self.assertEqual(again["policy"], game_api.POLICY)
+    self.assertEqual(snapshot["policy"], game_api.POLICY)
 
   def test_same_seed_gives_the_same_game(self):
     runs = []
     for _ in range(2):
       new(mode="race", level=2, seed=11)
-      runs.append(action({"op": "open", "r": 1, "c": 1}))
+      action({"op": "open", "r": 1, "c": 1})
+      runs.append(action({"op": "step"}))
     self.assertEqual(runs[0], runs[1])
 
   def test_demo_agent_plays_alone_until_the_end(self):
@@ -134,6 +137,22 @@ class GameApiTest(unittest.TestCase):
       if snapshot["rival"]["finished"]:
         break
     self.assertTrue(snapshot["rival"]["finished"])
+
+  def test_agent_flags_only_cells_it_knows_are_mines(self):
+    flagged = announced = 0
+    for seed in range(40):
+      new(mode="demo", level=1 + seed % 3, seed=seed)
+      rival = game_api._session["rival"]
+      for _ in range(400):
+        snapshot = action({"op": "step"})
+        self.assertLessEqual(rival.flags, rival.mines)
+        flagged = max(flagged, len(rival.flags))
+        announced += "Pone bandera" in snapshot["message"]
+        if rival.finished:
+          break
+      self.assertTrue(rival.finished)
+    self.assertGreater(flagged, 0)
+    self.assertGreater(announced, 0)
 
   def test_adaptation_is_recorded_for_levels_but_not_for_custom_boards(self):
     new(level=1, seed=4)

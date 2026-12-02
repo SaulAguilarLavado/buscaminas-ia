@@ -78,13 +78,14 @@ ocultas nunca salen de Python.
 | `op` | Parámetros | Qué hace |
 |---|---|---|
 | `new` | `mode` (`learn`, `race`, `demo`), `level` (1–3) o `board` (`"4x7-5"`), `continue`, `seed` | Crea la partida. `continue: true` conserva la adaptación de nivel. |
-| `open` / `flag` | `r`, `c` (desde 0) | Abre o marca una casilla. En `race`, cada apertura válida activa una jugada del agente. |
+| `open` / `flag` | `r`, `c` (desde 0) | Abre o marca una casilla del jugador. |
 | `hint` | — | Pista del asesor (solo `learn`; máximo 5; solo cuenta si señala una casilla segura). |
-| `step` | — | Una jugada del agente en su propio tablero (`race` y `demo`). |
+| `step` | — | Una jugada del agente en su propio tablero (`race` y `demo`). Tras abrir, marca con bandera las minas que deduce con certeza. |
 
 - `learn`: el niño solo, con pistas y adaptación de nivel (no aplica al Personalizado).
 - `race` (desafío): el niño y el agente juegan tableros **distintos** del mismo nivel
-  (semillas distintas), para que el niño no pueda copiar al agente.
+  (semillas distintas), para que el niño no pueda copiar al agente. Juegan a la vez: el
+  frontend llama a `step` con el ritmo elegido mientras el niño abre casillas.
 - `demo`: el agente juega solo en su tablero, que empieza cerrado; cada `step` avanza una jugada.
 - El agente es el asesor probabilístico: no aprende ni usa modelos entrenados.
 - Respuesta: `player` y `rival` (`board`, `rows`, `cols`, `mines`, `opened`, `flags`,
