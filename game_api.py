@@ -25,6 +25,9 @@ def _view(game: Minesweeper) -> dict:
 
 def _snapshot() -> dict:
   s = _session
+  for game in (s["player"], s["rival"]):
+    if game is not None and game.won:
+      game.flags |= game.mines  # al ganar, las minas que faltaban se muestran con bandera
   return {"player": _view(s["player"]), "rival": _view(s["rival"]) if s["rival"] else None,
           "message": s["message"], "hint": s["hint"], "policy": POLICY,
           "level": s["adaptive"].level, "hints": s["hints"], "hint_limit": HINT_LIMIT,

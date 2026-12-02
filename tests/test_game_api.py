@@ -138,6 +138,19 @@ class GameApiTest(unittest.TestCase):
         break
     self.assertTrue(snapshot["rival"]["finished"])
 
+  def test_won_boards_show_remaining_mines_as_flags_and_lost_boards_show_the_mine(self):
+    new(level=1, seed=4)
+    won = play_to_end()
+    self.assertTrue(won["player"]["won"])
+    self.assertFalse(any("*" in line for line in won["player"]["board"]))
+    self.assertEqual(won["player"]["flags"], won["player"]["mines"])
+    new(level=1, seed=4)
+    action({"op": "open", "r": 2, "c": 2})
+    row, col = sorted(mines())[0]
+    lost = action({"op": "open", "r": row, "c": col})
+    self.assertFalse(lost["player"]["won"])
+    self.assertEqual(lost["player"]["board"][row][col], "*")
+
   def test_agent_flags_only_cells_it_knows_are_mines(self):
     flagged = announced = 0
     for seed in range(40):
