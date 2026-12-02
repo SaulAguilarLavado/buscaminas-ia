@@ -70,8 +70,6 @@ def _new(request: dict) -> None:
   _session = {"player": player, "rival": rival, "mode": mode, "adaptive": adaptive,
               "custom": bool(custom), "hints": 0, "turns": 0, "hint": None,
               "rng": Random(seed + 2), "message": "¡Abre una casilla para comenzar!"}
-  if mode == "demo":
-    _step()
 
 
 def action(request: dict) -> dict:

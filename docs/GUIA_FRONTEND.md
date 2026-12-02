@@ -85,7 +85,7 @@ ocultas nunca salen de Python.
 - `learn`: el niño solo, con pistas y adaptación de nivel (no aplica al Personalizado).
 - `race` (desafío): el niño y el agente juegan tableros **distintos** del mismo nivel
   (semillas distintas), para que el niño no pueda copiar al agente.
-- `demo`: el agente juega solo; `step` avanza una jugada.
+- `demo`: el agente juega solo en su tablero, que empieza cerrado; cada `step` avanza una jugada.
 - El agente es el asesor probabilístico: no aprende ni usa modelos entrenados.
 - Respuesta: `player` y `rival` (`board`, `rows`, `cols`, `mines`, `opened`, `flags`,
   `finished`, `won`), `message`, `hint`, `hints`, `hint_limit`, `turns`, `level`, `mode`

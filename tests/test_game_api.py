@@ -122,10 +122,13 @@ class GameApiTest(unittest.TestCase):
 
   def test_demo_agent_plays_alone_until_the_end(self):
     snapshot = new(mode="demo", level=2, seed=5)
-    self.assertGreater(snapshot["rival"]["opened"], 0)
-    self.assertTrue(snapshot["message"].startswith("IA:"))
+    # La IA no juega hasta que el frontend pida el primer paso.
+    self.assertEqual((snapshot["rival"]["opened"], snapshot["turns"]), (0, 0))
     untouched = action({"op": "open", "r": 0, "c": 0})
     self.assertEqual(untouched["player"]["opened"], 0)
+    snapshot = action({"op": "step"})
+    self.assertGreater(snapshot["rival"]["opened"], 0)
+    self.assertTrue(snapshot["message"].startswith("IA:"))
     for _ in range(200):
       snapshot = action({"op": "step"})
       if snapshot["rival"]["finished"]:
