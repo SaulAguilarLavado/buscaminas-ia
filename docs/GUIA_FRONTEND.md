@@ -68,17 +68,29 @@ inicio seguro de zona»): el asesor gana 91,08 % en Fácil, 91,98 % en 6×6, 93,
 8×8 y 92,54 % en Difícil; sus pistas seguras tuvieron 0 errores. No hay tasa medida para
 el Personalizado, y estas cifras no miden aprendizaje de los niños.
 
-## Lo que falta en Python (pedirlo antes de improvisarlo)
+## API de partida (`game_api.py`)
 
-1. **API de partida:** crear una partida (nivel o tablero, semilla), abrir y marcar
-   casillas, y devolver el tablero visible y el estado en JSON. Hoy esto solo existe
-   dentro de la clase `Minesweeper`.
-2. **Modo desafío:** el agente juega su propio tablero (distinto del del niño, mismo
-   nivel) y devuelve sus jugadas con explicación en JSON.
-3. **Conexión React–Python** (decisión del equipo):
-   - servidor pequeño en Python (Flask o FastAPI) al que React hace peticiones; o
-   - Python en el navegador con Pyodide, sin servidor: viable porque el motor y el
-     asesor solo usan la biblioteca estándar.
+Protocolo de una sola función, sin servidor y solo con la biblioteca estándar, para correr
+en el navegador con Pyodide (el agente va dentro del frontend) o en pruebas:
+`action({"op": ...})` o `action_json(texto)`. Devuelve siempre el estado visible; las minas
+ocultas nunca salen de Python.
+
+| `op` | Parámetros | Qué hace |
+|---|---|---|
+| `new` | `mode` (`learn`, `race`, `demo`), `level` (1–3) o `board` (`"4x7-5"`), `continue`, `seed` | Crea la partida. `continue: true` conserva la adaptación de nivel. |
+| `open` / `flag` | `r`, `c` (desde 0) | Abre o marca una casilla. En `race`, cada apertura válida activa una jugada del agente. |
+| `hint` | — | Pista del asesor (solo `learn`; máximo 5; solo cuenta si señala una casilla segura). |
+| `step` | — | Una jugada del agente en su propio tablero (`race` y `demo`). |
+
+- `learn`: el niño solo, con pistas y adaptación de nivel (no aplica al Personalizado).
+- `race` (desafío): el niño y el agente juegan tableros **distintos** del mismo nivel
+  (semillas distintas), para que el niño no pueda copiar al agente.
+- `demo`: el agente juega solo; `step` avanza una jugada.
+- El agente es el asesor probabilístico: no aprende ni usa modelos entrenados.
+- Respuesta: `player` y `rival` (`board`, `rows`, `cols`, `mines`, `opened`, `flags`,
+  `finished`, `won`), `message`, `hint`, `hints`, `hint_limit`, `turns`, `level`, `mode`
+  y `policy`. Los errores de entrada lanzan `ValueError`.
+
 
 ## Reglas que no deben romperse
 

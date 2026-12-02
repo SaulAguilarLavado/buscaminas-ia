@@ -34,4 +34,6 @@ class LegacyArtifactsTest(unittest.TestCase):
     manifest = json.loads((ROOT / "docs/legacy_5x5_manifest.json").read_text())
     tracked = subprocess.check_output(
       ["git", "ls-files", "artifacts"], cwd=ROOT, text=True).splitlines()
-    self.assertEqual(set(manifest["archivos"]), set(tracked))
+    # Los resultados por entorno (artifacts/boards/**) también están versionados.
+    legacy = {name for name in tracked if not name.startswith("artifacts/boards/")}
+    self.assertEqual(set(manifest["archivos"]), legacy)
